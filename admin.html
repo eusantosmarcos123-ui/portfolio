@@ -765,7 +765,7 @@
 
         <div style="display: flex; align-items: center; gap: 24px; padding: 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; margin-top: 10px;">
           <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 2px solid #0047FF; flex-shrink: 0; box-shadow: 0 0 18px rgba(0, 71, 255, 0.4); background: radial-gradient(circle at center, #0e172a 0%, #050811 100%); display: flex; align-items: center; justify-content: center;">
-            <img id="adminPreviewFoto" src="" alt="Prévia Marcos Vinícius" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(100%); display: none;">
+            <img id="adminPreviewFoto" src="" alt="Prévia Marcos Vinícius" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none;">
             <div id="adminPlaceholderFoto" style="display: flex; flex-direction: column; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.8rem;">
               <i class="fa-solid fa-user"></i>
             </div>
@@ -773,7 +773,7 @@
           <div>
             <div style="font-weight: 700; color: #FFF; font-size: 0.95rem;">Foto Atual do Portfólio</div>
             <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">
-              Formatos aceitos: JPG, PNG, WebP. A foto é aplicada com o enquadramento preto e branco oficial do tema.
+              Formatos aceitos: JPG, PNG, WebP. A foto é exibida com as cores originais e naturais.
             </div>
           </div>
           <input type="file" id="adminInputFoto" accept="image/*" style="display: none;" onchange="processarFotoAdmin(this)">
