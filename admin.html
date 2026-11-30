@@ -668,10 +668,10 @@
       <p>A alteração só é liberada com a confirmação do seu e-mail cadastrado e da respectiva senha de verificação.</p>
       
       <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">SEU E-MAIL AUTORIZADO:</div>
-      <input type="email" id="recuperarEmailInput" placeholder="eusantosmarcos123@gmail.com" style="letter-spacing: normal;">
+      <input type="email" id="recuperarEmailInput" placeholder="Digite seu e-mail" value="" style="letter-spacing: normal;">
 
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">SENHA DO E-MAIL (OU CHAVE DE ACESSO DO EMAIL):</div>
-      <input type="password" id="recuperarSenhaEmailInput" placeholder="Digite a senha ou chave do e-mail" style="letter-spacing: normal;">
+      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">CHAVE DE ACESSO / SENHA DO E-MAIL:</div>
+      <input type="password" id="recuperarSenhaEmailInput" placeholder="Digite sua chave de acesso" style="letter-spacing: normal;">
 
       <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #38bdf8;">NOVA SENHA DO PAINEL:</div>
       <input type="password" id="recuperarNovaSenhaInput" placeholder="Digite a nova senha do painel" style="letter-spacing: normal;">
@@ -1157,7 +1157,7 @@
         document.getElementById('confirmaSenhaInput').value = '';
         document.getElementById('palavraRecuperacaoInput').value = '';
       } else if (tela === 'esqueci') {
-        document.getElementById('recuperarEmailInput').value = 'eusantosmarcos123@gmail.com';
+        document.getElementById('recuperarEmailInput').value = '';
         document.getElementById('recuperarSenhaEmailInput').value = '';
         document.getElementById('recuperarNovaSenhaInput').value = '';
       }
