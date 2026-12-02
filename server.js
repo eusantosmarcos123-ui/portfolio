@@ -53,7 +53,9 @@ const server = http.createServer((req, res) => {
         try {
           const parsed = JSON.parse(body || '{}');
           if (parsed && parsed.row && parsed.row.username === 'marcos') {
+            const existing = readAuthStore() || {};
             writeAuthStore({
+              ...existing,
               row: parsed.row,
               configured: Boolean(parsed.configured),
               saved_at: new Date().toISOString()
@@ -80,6 +82,41 @@ const server = http.createServer((req, res) => {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
         res.end(JSON.stringify({ ok: false }));
       }
+      return;
+    }
+  }
+
+  // API local para persistir habilitação da estrutura da foto entre recarregamentos
+  if (reqPath === '/api/admin-prefs') {
+    if (req.method === 'GET') {
+      const store = readAuthStore() || {};
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ estrutura_foto_habilitada: Boolean(store.estrutura_foto_habilitada) }));
+      return;
+    }
+
+    if (req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 4096) req.destroy();
+      });
+      req.on('end', () => {
+        try {
+          const parsed = JSON.parse(body || '{}');
+          const existing = readAuthStore() || {};
+          writeAuthStore({
+            ...existing,
+            estrutura_foto_habilitada: Boolean(parsed.estrutura_foto_habilitada),
+            prefs_updated_at: new Date().toISOString()
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify({ ok: true }));
+        } catch (err) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify({ ok: false }));
+        }
+      });
       return;
     }
   }

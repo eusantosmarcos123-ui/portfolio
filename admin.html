@@ -1898,13 +1898,64 @@
     const CHAVE_FOTO_STORAGE_ALT = 'marcos_foto_perfil_customizada';
     const CHAVE_ESTRUTURA_FOTO = 'marcos_estrutura_foto_habilitada_v1';
 
-    function alternarEstruturaFotoAdmin(habilitar) {
-      localStorage.setItem(CHAVE_ESTRUTURA_FOTO, habilitar ? 'true' : 'false');
+    function lerCookieEstruturaFotoAdmin() {
+      try {
+        const prefix = CHAVE_ESTRUTURA_FOTO + '=';
+        const parts = document.cookie.split(';');
+        for (const p of parts) {
+          const item = p.trim();
+          if (item.startsWith(prefix)) {
+            return decodeURIComponent(item.slice(prefix.length));
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function alternarEstruturaFotoAdmin(habilitar) {
+      const valor = habilitar ? 'true' : 'false';
+      localStorage.setItem(CHAVE_ESTRUTURA_FOTO, valor);
+      try {
+        if (window.location.protocol !== 'file:') {
+          document.cookie = `${CHAVE_ESTRUTURA_FOTO}=${valor}; path=/; max-age=31536000; SameSite=Lax`;
+        }
+      } catch (e) {}
       atualizarUIEstruturaFotoAdmin();
+
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          await fetch('/api/admin-prefs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ estrutura_foto_habilitada: Boolean(habilitar) })
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function sincronizarEstadoEstruturaDoServidor() {
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 1200);
+          const res = await fetch('/api/admin-prefs', { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.estrutura_foto_habilitada === 'boolean') {
+              localStorage.setItem(CHAVE_ESTRUTURA_FOTO, data.estrutura_foto_habilitada ? 'true' : 'false');
+              atualizarUIEstruturaFotoAdmin();
+            }
+          }
+        }
+      } catch (e) {}
     }
 
     function atualizarUIEstruturaFotoAdmin() {
-      const habilitada = localStorage.getItem(CHAVE_ESTRUTURA_FOTO) !== 'false';
+      const localVal = localStorage.getItem(CHAVE_ESTRUTURA_FOTO);
+      const cookieVal = lerCookieEstruturaFotoAdmin();
+      // Só considera habilitada quando explicitamente definida como 'true'
+      const habilitada = (localVal === 'true') || (localVal === null && cookieVal === 'true');
       const badge = document.getElementById('badgeStatusEstruturaFoto');
       const labelInline = document.getElementById('labelStatusEstruturaInline');
       const btnHab = document.getElementById('btnHabilitarEstrutura');
@@ -2030,6 +2081,7 @@
 
     function carregarDadosAdmin() {
       atualizarUIEstruturaFotoAdmin();
+      sincronizarEstadoEstruturaDoServidor();
       carregarFotoAdmin();
       renderizarEspecializacoesAdmin();
       renderizarCompetenciasAdmin();

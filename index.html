@@ -333,7 +333,7 @@
     /* O PALCO CENTRAL DA ESCULTURA / FOTO COM O ANEL DE LUZ BRANCA */
     .sculpture-viewport {
       position: relative;
-      display: flex;
+      display: none;
       justify-content: center;
       align-items: center;
       height: 520px;
@@ -342,6 +342,10 @@
 
     .sculpture-viewport.estrutura-foto-desabilitada {
       display: none !important;
+    }
+
+    .sculpture-viewport.estrutura-foto-habilitada {
+      display: flex !important;
     }
 
     .hero-layout.sem-estrutura-foto {
@@ -1275,7 +1279,7 @@
 
   <!-- HERO STAGE (ESCULTURA & LUZ CIRCULAR) -->
   <section class="hero-stage">
-    <div class="container hero-layout" id="heroLayoutContainer">
+    <div class="container hero-layout sem-estrutura-foto" id="heroLayoutContainer">
       
       <!-- Lado Esquerdo: Tipografia Editorial de Museu -->
       <div>
@@ -1305,7 +1309,7 @@
       </div>
 
       <!-- Lado Direito: Palco da Escultura com o Halo Branco Puro -->
-      <div class="sculpture-viewport" id="sculptureViewportContainer">
+      <div class="sculpture-viewport estrutura-foto-desabilitada" id="sculptureViewportContainer">
         <!-- O Anel Branco Luminoso Idêntico ao da Imagem de Referência -->
         <div class="white-halo-ring"></div>
 
@@ -1806,23 +1810,65 @@
     const CHAVE_FOTO_STORAGE = 'marcos_foto_perfil_custom';
     const CHAVE_ESTRUTURA_FOTO = 'marcos_estrutura_foto_habilitada_v1';
 
-    function aplicarEstadoEstruturaFoto() {
+    function lerCookieEstruturaFoto() {
+      try {
+        const prefix = CHAVE_ESTRUTURA_FOTO + '=';
+        const parts = document.cookie.split(';');
+        for (const p of parts) {
+          const item = p.trim();
+          if (item.startsWith(prefix)) {
+            return decodeURIComponent(item.slice(prefix.length));
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function aplicarVisibilidadeEstruturaFoto(habilitada) {
       const viewport = document.getElementById('sculptureViewportContainer');
       const heroLayout = document.getElementById('heroLayoutContainer') || document.querySelector('.hero-layout');
-      const habilitada = localStorage.getItem(CHAVE_ESTRUTURA_FOTO) !== 'false';
+      if (!viewport) return;
 
-      if (viewport) {
-        if (habilitada) {
-          viewport.classList.remove('estrutura-foto-desabilitada');
-          viewport.style.display = 'flex';
-          if (heroLayout) heroLayout.classList.remove('sem-estrutura-foto');
-        } else {
-          viewport.classList.add('estrutura-foto-desabilitada');
-          viewport.style.display = 'none';
-          if (heroLayout) heroLayout.classList.add('sem-estrutura-foto');
-        }
+      if (habilitada === true) {
+        viewport.classList.remove('estrutura-foto-desabilitada');
+        viewport.classList.add('estrutura-foto-habilitada');
+        viewport.style.display = 'flex';
+        if (heroLayout) heroLayout.classList.remove('sem-estrutura-foto');
+      } else {
+        viewport.classList.remove('estrutura-foto-habilitada');
+        viewport.classList.add('estrutura-foto-desabilitada');
+        viewport.style.display = 'none';
+        if (heroLayout) heroLayout.classList.add('sem-estrutura-foto');
       }
     }
+
+    async function aplicarEstadoEstruturaFoto() {
+      const localVal = localStorage.getItem(CHAVE_ESTRUTURA_FOTO);
+      const cookieVal = lerCookieEstruturaFoto();
+      // Só aparece quando explicitamente habilitada ('true')
+      const habilitadaLocal = (localVal === 'true') || (localVal === null && cookieVal === 'true');
+      aplicarVisibilidadeEstruturaFoto(habilitadaLocal);
+
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 1200);
+          const res = await fetch('/api/admin-prefs', { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.estrutura_foto_habilitada === 'boolean') {
+              localStorage.setItem(CHAVE_ESTRUTURA_FOTO, data.estrutura_foto_habilitada ? 'true' : 'false');
+              aplicarVisibilidadeEstruturaFoto(data.estrutura_foto_habilitada);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('pageshow', () => {
+      aplicarEstadoEstruturaFoto();
+    });
 
     window.addEventListener('storage', (e) => {
       if (e.key === CHAVE_ESTRUTURA_FOTO) {
