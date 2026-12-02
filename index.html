@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marcos Vinícius | Software Engineer & Creative Developer</title>
+  <meta property="og:url" content="https://portifolio-marcos.vercel.app">
+    <link rel="canonical" href="https://portifolio-marcos.vercel.app">
+    <title>Marcos Vinícius | Software Engineer & Creative Developer</title>
   
   <!-- Fontes de Alta Fidelidade: Editorial Serif (Playfair + Cinzel) e Sans Moderna (Plus Jakarta Sans + Space Grotesk) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,6 +337,17 @@
       justify-content: center;
       align-items: center;
       height: 520px;
+      transition: opacity 0.3s ease;
+    }
+
+    .sculpture-viewport.estrutura-foto-desabilitada {
+      display: none !important;
+    }
+
+    .hero-layout.sem-estrutura-foto {
+      grid-template-columns: 1fr !important;
+      max-width: 880px !important;
+      margin: 0 auto !important;
     }
 
     /* O ANEL LUMINOSO BRANCO PURO (SEM SUB-BORDAS NEM INSET SHADOW) */
@@ -1195,6 +1208,30 @@
       .sculpture-figure { width: 300px; height: 300px; border-radius: 50%; }
     }
   </style>
+
+  <script>
+    document.title = 'portifolio-marcos | Marcos Vinícius';
+    try {
+      if (window.history && window.history.replaceState && !window.location.href.includes('portifolio-marcos')) {
+        window.history.replaceState(null, '', 'portifolio-marcos');
+      }
+    } catch(e) {}
+  </script>
+
+
+  <script>
+    // Impedir que o navegador exiba balões flutuantes de histórico/e-mail
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('input').forEach(inp => {
+        inp.setAttribute('autocomplete', 'off');
+        inp.setAttribute('autocorrect', 'off');
+        inp.setAttribute('autocapitalize', 'off');
+        inp.setAttribute('spellcheck', 'false');
+        inp.setAttribute('data-lpignore', 'true');
+      });
+    });
+  </script>
+
 </head>
 <body>
 
@@ -1238,7 +1275,7 @@
 
   <!-- HERO STAGE (ESCULTURA & LUZ CIRCULAR) -->
   <section class="hero-stage">
-    <div class="container hero-layout">
+    <div class="container hero-layout" id="heroLayoutContainer">
       
       <!-- Lado Esquerdo: Tipografia Editorial de Museu -->
       <div>
@@ -1260,15 +1297,15 @@
             <span>Explorar Coleção de Projetos</span>
             <i class="fa-solid fa-arrow-down"></i>
           </a>
-          <a href="https://api.whatsapp.com/send?phone=5575998912286&text=Ol%C3%A1%20Marcos!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="btn-ghost-editorial">
-            <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.1rem;"></i>
-            <span>Iniciar Conversa</span>
+          <a href="https://wa.me/5575998912286?text=Ol%C3%A1%20Marcos!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="btn-ghost-editorial" id="btnHeroWhatsapp" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+            <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.25rem;"></i>
+            <span style="font-weight: 700;">Iniciar Conversa</span>
           </a>
         </div>
       </div>
 
       <!-- Lado Direito: Palco da Escultura com o Halo Branco Puro -->
-      <div class="sculpture-viewport">
+      <div class="sculpture-viewport" id="sculptureViewportContainer">
         <!-- O Anel Branco Luminoso Idêntico ao da Imagem de Referência -->
         <div class="white-halo-ring"></div>
 
@@ -1767,6 +1804,34 @@
 
   <script>
     const CHAVE_FOTO_STORAGE = 'marcos_foto_perfil_custom';
+    const CHAVE_ESTRUTURA_FOTO = 'marcos_estrutura_foto_habilitada_v1';
+
+    function aplicarEstadoEstruturaFoto() {
+      const viewport = document.getElementById('sculptureViewportContainer');
+      const heroLayout = document.getElementById('heroLayoutContainer') || document.querySelector('.hero-layout');
+      const habilitada = localStorage.getItem(CHAVE_ESTRUTURA_FOTO) !== 'false';
+
+      if (viewport) {
+        if (habilitada) {
+          viewport.classList.remove('estrutura-foto-desabilitada');
+          viewport.style.display = 'flex';
+          if (heroLayout) heroLayout.classList.remove('sem-estrutura-foto');
+        } else {
+          viewport.classList.add('estrutura-foto-desabilitada');
+          viewport.style.display = 'none';
+          if (heroLayout) heroLayout.classList.add('sem-estrutura-foto');
+        }
+      }
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === CHAVE_ESTRUTURA_FOTO) {
+        aplicarEstadoEstruturaFoto();
+      }
+      if (e.key === CHAVE_FOTO_STORAGE) {
+        carregarFotoPerfil();
+      }
+    });
     let streamCamera = null;
 
     function carregarFotoPerfil() {
@@ -1877,6 +1942,7 @@
 
     // Inicializar na carga
     document.addEventListener('DOMContentLoaded', () => {
+      aplicarEstadoEstruturaFoto();
       carregarFotoPerfil();
       renderizarEspecializacoes();
       renderizarCompetencias();
@@ -2298,6 +2364,23 @@
         renderizarEspecializacoes();
       }
     }
+  </script>
+
+
+  <script>
+    // Garantir abertura direta do WhatsApp com mensagem pronta
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnWpp = document.getElementById('btnHeroWhatsapp');
+      if (btnWpp) {
+        btnWpp.addEventListener('click', (e) => {
+          e.preventDefault();
+          const phone = '5575998912286';
+          const msg = encodeURIComponent('Olá Marcos! Vi o seu portfólio e gostaria de conversar com você sobre uma oportunidade/projeto.');
+          const url = 'https://wa.me/' + phone + '?text=' + msg;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+    });
   </script>
 
 </body>

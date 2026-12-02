@@ -1,0 +1,18 @@
+{
+  "name": "portifolio-marcos",
+  "version": "1.0.0",
+  "description": "Portfólio Profissional de Marcos Vinícius dos Santos",
+  "homepage": "https://portifolio-marcos.vercel.app",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "portifolio-marcos",
+    "software-engineer",
+    "marcos-vinicius"
+  ],
+  "author": "Marcos Vinícius dos Santos",
+  "license": "MIT"
+}

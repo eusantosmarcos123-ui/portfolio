@@ -1,0 +1,4 @@
+.marcos-admin-store.json
+.vercel
+node_modules/
+.DS_Store

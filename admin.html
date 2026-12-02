@@ -71,8 +71,8 @@
       border: 1px solid rgba(0, 71, 255, 0.4);
       border-radius: 24px;
       width: 100%;
-      max-width: 420px;
-      padding: 36px 30px;
+      max-width: 430px;
+      padding: 36px 32px;
       text-align: center;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 71, 255, 0.2);
     }
@@ -97,30 +97,86 @@
       font-size: 1.45rem;
       margin-bottom: 8px;
       color: #FFF;
+      letter-spacing: 0.02em;
     }
 
     .auth-card p {
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .auth-field-label {
+      text-align: left;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .password-field-wrapper {
+      position: relative;
+      width: 100%;
+      margin-bottom: 14px;
     }
 
     .auth-card input {
       width: 100%;
+      height: 46px;
       padding: 12px 16px;
       background: #02040a;
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       color: #FFF;
+      font-family: inherit;
       font-size: 0.95rem;
       outline: none;
       margin-bottom: 14px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .password-field-wrapper input {
+      margin-bottom: 0;
+      padding-right: 44px;
     }
 
     .auth-card input.code-input {
       text-align: center;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
+      padding-left: 44px;
+      padding-right: 44px;
+    }
+
+    .auth-card input.code-input::placeholder {
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .btn-toggle-pass:hover {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
     }
 
     .auth-card input:focus {
@@ -128,23 +184,47 @@
       box-shadow: 0 0 15px rgba(0, 71, 255, 0.35);
     }
 
+    .auth-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
     .auth-links {
       display: flex;
-      justify-content: space-between;
-      margin-top: 14px;
-      font-size: 0.8rem;
+      justify-content: center;
+      align-items: center;
+      margin-top: 18px;
+      font-size: 0.82rem;
     }
 
     .auth-links a {
       color: #38bdf8;
       text-decoration: none;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       transition: color 0.2s;
     }
 
     .auth-links a:hover {
       color: #93c5fd;
       text-decoration: underline;
+    }
+
+    .auth-error-msg {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #ef4444;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      margin-top: 14px;
+      text-align: center;
     }
 
     .sql-badge {
@@ -175,25 +255,58 @@
 
     .btn-auth-submit {
       width: 100%;
-      padding: 12px;
+      height: 46px;
+      padding: 0 18px;
       background: var(--cobalt-pure);
       border: none;
       border-radius: 12px;
       color: #FFF;
-      font-size: 0.95rem;
+      font-family: inherit;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       transition: all 0.2s;
+    }
+
+    .btn-auth-submit i {
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .btn-auth-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 71, 255, 0.35);
+      color: #38bdf8;
+    }
+
+    .btn-auth-back {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #94a3b8;
     }
 
     .btn-auth-submit:hover {
       background: #1d4ed8;
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba(0, 71, 255, 0.5);
+    }
+
+    .btn-auth-secondary:hover {
+      background: rgba(0, 71, 255, 0.18);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .btn-auth-back:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      box-shadow: none;
     }
 
     /* Container Principal do Painel */
@@ -245,14 +358,18 @@
       display: flex;
       gap: 12px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .btn-topbar {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      min-height: 40px;
       padding: 9px 18px;
       border-radius: 10px;
+      font-family: inherit;
       font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
@@ -304,6 +421,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
       margin-bottom: 20px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
@@ -322,13 +441,16 @@
       background: var(--cobalt-pure);
       color: #FFF;
       border: none;
-      padding: 7px 14px;
+      min-height: 36px;
+      padding: 8px 16px;
       border-radius: 8px;
+      font-family: inherit;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: background 0.2s;
     }
@@ -614,22 +736,40 @@
       <h2>Painel do Marcos</h2>
       <p>Acesso exclusivo de gestão do portfólio.</p>
       
-      <input type="password" id="adminPasswordInput" class="code-input" placeholder="DIGITE SUA SENHA" onkeyup="if(event.key==='Enter') autenticarAdmin()">
+      <div class="password-field-wrapper">
+        <input type="password" id="adminPasswordInput" name="pin_admin_marcos" class="code-input" placeholder="DIGITE SUA SENHA" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" oninput="this.dataset.userTyped='1'" onkeyup="if(event.key==='Enter') autenticarAdmin()">
+        <button type="button" class="btn-toggle-pass" onclick="toggleVisibilidadeSenha('adminPasswordInput', this)" title="Mostrar ou ocultar senha">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
       
-      <button class="btn-auth-submit" onclick="autenticarAdmin()">
-        <i class="fa-solid fa-key"></i> Entrar no Painel
-      </button>
+      <div class="auth-actions-stack">
+        <button type="button" class="btn-auth-submit" onclick="autenticarAdmin()">
+          <i class="fa-solid fa-key"></i>
+          <span>Entrar no Painel</span>
+        </button>
 
-      <button type="button" class="btn-auth-submit" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 71, 255, 0.35); color: #38bdf8; margin-top: 10px;" onclick="mostrarTelaAuth('esqueci')">
-        <i class="fa-solid fa-key"></i> Alterar Minha Senha
-      </button>
+        <button type="button" class="btn-auth-submit btn-auth-secondary" onclick="mostrarTelaAuth('esqueci')">
+          <i class="fa-solid fa-key"></i>
+          <span>Alterar Minha Senha</span>
+        </button>
 
-      <div id="authErrorMsg" style="display: none; color: #ef4444; font-size: 0.8rem; margin-top: 14px;">
-        <i class="fa-solid fa-circle-exclamation"></i> Senha incorreta. Acesso restrito a Marcos Vinícius.
+        <button type="button" class="btn-auth-submit btn-auth-back" onclick="window.location.href='index.html'">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Voltar</span>
+        </button>
       </div>
 
-      <div class="auth-links" id="linkCriarSenhaContainer" style="justify-content: center; margin-top: 16px;">
-        <a onclick="mostrarTelaAuth('criar')"><i class="fa-solid fa-user-plus"></i> Primeiro Acesso / Criar Senha</a>
+      <div id="authErrorMsg" class="auth-error-msg">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="authErrorText">Senha incorreta. Acesso restrito a Marcos Vinícius.</span>
+      </div>
+
+      <div class="auth-links" id="linkCriarSenhaContainer">
+        <a onclick="mostrarTelaAuth('criar')">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Primeiro Acesso / Criar Senha</span>
+        </a>
       </div>
     </div>
 
@@ -641,21 +781,40 @@
       <h2>Criar Nova Senha</h2>
       <p>Defina sua senha mestra pessoal e sua palavra-chave secreta de recuperação.</p>
       
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">NOVA SENHA DO PAINEL:</div>
-      <input type="password" id="novaSenhaInput" placeholder="Digite sua nova senha" style="letter-spacing: normal;">
+      <div class="auth-field-label">Nova Senha do Painel:</div>
+      <div class="password-field-wrapper">
+        <input type="password" id="novaSenhaInput" placeholder="Digite sua nova senha" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" style="letter-spacing: normal;">
+        <button type="button" class="btn-toggle-pass" onclick="toggleVisibilidadeSenha('novaSenhaInput', this)" title="Mostrar ou ocultar senha">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
       
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">CONFIRMAR NOVA SENHA:</div>
-      <input type="password" id="confirmaSenhaInput" placeholder="Confirme sua nova senha" style="letter-spacing: normal;">
+      <div class="auth-field-label">Confirmar Nova Senha:</div>
+      <div class="password-field-wrapper">
+        <input type="password" id="confirmaSenhaInput" placeholder="Confirme sua nova senha" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" style="letter-spacing: normal;">
+        <button type="button" class="btn-toggle-pass" onclick="toggleVisibilidadeSenha('confirmaSenhaInput', this)" title="Mostrar ou ocultar senha">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
       
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #38bdf8;">PALAVRA-CHAVE DE SEGURANÇA:</div>
-      <input type="password" id="palavraRecuperacaoInput" placeholder="Digite sua palavra-chave secreta" value="" style="letter-spacing: normal;">
+      <div class="auth-field-label" style="color: #38bdf8;">Palavra-Chave de Segurança:</div>
+      <div class="password-field-wrapper">
+        <input type="password" id="palavraRecuperacaoInput" placeholder="Digite sua palavra-chave secreta" value="" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" style="letter-spacing: normal;">
+        <button type="button" class="btn-toggle-pass" onclick="toggleVisibilidadeSenha('palavraRecuperacaoInput', this)" title="Mostrar ou ocultar palavra-chave">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
 
-      <button class="btn-auth-submit" onclick="salvarNovaSenhaSQL()">
-        <i class="fa-solid fa-floppy-disk"></i> Salvar Senha no Banco SQL
+      <button type="button" class="btn-auth-submit" onclick="salvarNovaSenhaSQL()">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Salvar Senha no Banco SQL</span>
       </button>
 
-      <div class="auth-links" style="justify-content: center; margin-top: 18px;">
-        <a onclick="mostrarTelaAuth('login')"><i class="fa-solid fa-arrow-left"></i> Voltar ao Login</a>
+      <div class="auth-links">
+        <a onclick="mostrarTelaAuth('login')">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Voltar ao Login</span>
+        </a>
       </div>
     </div>
 
@@ -667,25 +826,40 @@
       <h2>Alterar Senha de Acesso</h2>
       <p>A alteração só é liberada com a confirmação do seu e-mail cadastrado e da respectiva senha de verificação.</p>
       
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">SEU E-MAIL AUTORIZADO:</div>
-      <input type="email" id="recuperarEmailInput" placeholder="Digite seu e-mail" value="" style="letter-spacing: normal;">
+      <div class="auth-field-label">Seu E-mail Autorizado:</div>
+      <input type="email" id="recuperarEmailInput" placeholder="Digite seu e-mail" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" style="letter-spacing: normal;">
 
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #94a3b8;">CHAVE DE ACESSO / SENHA DO E-MAIL:</div>
-      <input type="password" id="recuperarSenhaEmailInput" placeholder="Digite sua chave de acesso" style="letter-spacing: normal;">
-
-      <div style="text-align: left; margin-bottom: 6px; font-size: 0.78rem; color: #38bdf8;">NOVA SENHA DO PAINEL:</div>
-      <input type="password" id="recuperarNovaSenhaInput" placeholder="Digite a nova senha do painel" style="letter-spacing: normal;">
-
-      <button class="btn-auth-submit" style="background: #2563eb;" onclick="redefinirSenhaEsquecidaSQL()">
-        <i class="fa-solid fa-shield-check"></i> Validar E-mail e Alterar Senha
-      </button>
-
-      <div id="recuperarMsgErro" style="display: none; color: #ef4444; font-size: 0.8rem; margin-top: 14px;">
-        <i class="fa-solid fa-circle-exclamation"></i> <span id="recuperarErroTexto">E-mail ou senha do e-mail inválidos.</span>
+      <div class="auth-field-label">Chave de Acesso / Senha do E-mail:</div>
+      <div class="password-field-wrapper">
+        <input type="password" id="recuperarSenhaEmailInput" placeholder="Digite sua chave de acesso" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" style="letter-spacing: normal;">
+        <button type="button" class="btn-toggle-pass" onclick="toggleVisibilidadeSenha('recuperarSenhaEmailInput', this)" title="Mostrar ou ocultar chave">
+          <i class="fa-solid fa-eye"></i>
+        </button>
       </div>
 
-      <div class="auth-links" style="justify-content: center; margin-top: 18px;">
-        <a onclick="mostrarTelaAuth('login')"><i class="fa-solid fa-arrow-left"></i> Voltar ao Login</a>
+      <div class="auth-field-label" style="color: #38bdf8;">Nova Senha do Painel:</div>
+      <div class="password-field-wrapper">
+        <input type="password" id="recuperarNovaSenhaInput" placeholder="Digite a nova senha do painel" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" style="letter-spacing: normal;">
+        <button type="button" class="btn-toggle-pass" onclick="toggleVisibilidadeSenha('recuperarNovaSenhaInput', this)" title="Mostrar ou ocultar senha">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+
+      <button type="button" class="btn-auth-submit" style="background: #2563eb;" onclick="redefinirSenhaEsquecidaSQL()">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>Validar E-mail e Alterar Senha</span>
+      </button>
+
+      <div id="recuperarMsgErro" class="auth-error-msg">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="recuperarErroTexto">E-mail ou senha do e-mail inválidos.</span>
+      </div>
+
+      <div class="auth-links">
+        <a onclick="mostrarTelaAuth('login')">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Voltar ao Login</span>
+        </a>
       </div>
     </div>
   </div>
@@ -700,12 +874,12 @@
 
       <div class="form-group">
         <label>Confirmação do E-mail:</label>
-        <input type="email" id="dashEmailConfirmacao" placeholder="eusantosmarcos123@gmail.com">
+        <input type="email" id="dashEmailConfirmacao" name="dash_email_confirm" value="" placeholder="Digite seu e-mail" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other">
       </div>
 
       <div class="form-group">
         <label>Senha do E-mail (Chave de Autorização):</label>
-        <input type="password" id="dashSenhaEmail" placeholder="Digite a senha do e-mail">
+        <input type="password" id="dashSenhaEmail" placeholder="Digite a senha do e-mail" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other">
       </div>
 
       <div class="form-group">
@@ -744,37 +918,67 @@
 
     <div class="dashboard-sections">
       
-      <!-- SEÇÃO 0: FOTO DE PERFIL EXCLUSIVA (GESTÃO DE IMAGEM) -->
+      <!-- SEÇÃO 0: ESTRUTURA E FOTO DE PERFIL (HABILITAR/DESABILITAR E GESTÃO) -->
       <div class="panel-box" style="grid-column: 1 / -1; margin-bottom: 8px;">
         <div class="panel-box-header">
           <div>
-            <h2><i class="fa-solid fa-camera-retro" style="color: #38bdf8;"></i> Foto de Perfil do Portfólio</h2>
+            <h2><i class="fa-solid fa-camera-retro" style="color: #38bdf8;"></i> Estrutura & Foto de Perfil</h2>
             <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
-              Gerenciamento da sua foto exibida na moldura do portfólio oficial.
+              Controle para habilitar ou desabilitar toda a estrutura da foto no portfólio, além de colocar ou trocar a imagem.
             </div>
           </div>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn-add-action" onclick="document.getElementById('adminInputFoto').click()">
-              <i class="fa-solid fa-upload"></i> Enviar Foto
-            </button>
-            <button class="btn-topbar" onclick="removerFotoPerfilAdmin()" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171;">
-              <i class="fa-solid fa-trash-can"></i> Apagar Foto
-            </button>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span id="badgeStatusEstruturaFoto" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 9999px; font-size: 0.82rem; font-weight: 700;"></span>
           </div>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 24px; padding: 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; margin-top: 10px;">
-          <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 2px solid #0047FF; flex-shrink: 0; box-shadow: 0 0 18px rgba(0, 71, 255, 0.4); background: radial-gradient(circle at center, #0e172a 0%, #050811 100%); display: flex; align-items: center; justify-content: center;">
-            <img id="adminPreviewFoto" src="" alt="Prévia Marcos Vinícius" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none;">
-            <div id="adminPlaceholderFoto" style="display: flex; flex-direction: column; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.8rem;">
-              <i class="fa-solid fa-user"></i>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(0, 71, 255, 0.25); border-radius: 16px; margin-top: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <div id="containerPreviewFoto" style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 2px solid #38bdf8; flex-shrink: 0; box-shadow: 0 0 20px rgba(56, 189, 248, 0.35); background: radial-gradient(circle at center, #0e172a 0%, #050811 100%); display: flex; align-items: center; justify-content: center; position: relative; transition: all 0.3s;">
+              <img id="adminPreviewFoto" src="" alt="Prévia Marcos Vinícius" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none;">
+              <div id="adminPlaceholderFoto" style="display: flex; flex-direction: column; align-items: center; justify-content: center; color: #38bdf8; font-size: 2rem;">
+                <i class="fa-solid fa-user"></i>
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div style="font-weight: 800; color: #FFF; font-size: 1.05rem;">Estrutura da Foto no Portfólio</div>
+                <span id="labelStatusEstruturaInline" style="font-size: 0.82rem; font-weight: 700;"></span>
+              </div>
+              <div id="statusTextoFoto" style="font-size: 0.82rem; color: #94a3b8; margin-top: 4px; line-height: 1.4;">
+                Carregando status da estrutura...
+              </div>
             </div>
           </div>
-          <div>
-            <div style="font-weight: 700; color: #FFF; font-size: 0.95rem;">Foto Atual do Portfólio</div>
-            <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">
-              Formatos aceitos: JPG, PNG, WebP. A foto é exibida com as cores originais e naturais.
-            </div>
+          
+          <!-- Controles para habilitar/desabilitar toda a estrutura + botões para a foto em si -->
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <!-- Botão Habilitar Estrutura -->
+            <button type="button" id="btnHabilitarEstrutura" onclick="alternarEstruturaFotoAdmin(true)" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Habilitar Estrutura</span>
+            </button>
+            
+            <!-- Botão Desabilitar Estrutura -->
+            <button type="button" id="btnDesabilitarEstrutura" onclick="alternarEstruturaFotoAdmin(false)" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;">
+              <i class="fa-solid fa-ban"></i>
+              <span>Desabilitar Estrutura</span>
+            </button>
+
+            <!-- Separador visual -->
+            <div style="width: 1px; height: 32px; background: rgba(255, 255, 255, 0.15); margin: 0 4px;"></div>
+
+            <!-- Botão Colocar Imagem (imagem em si) -->
+            <button type="button" class="btn-add-action" onclick="document.getElementById('adminInputFoto').click()" style="background: rgba(0, 71, 255, 0.25); border: 1px solid rgba(56, 189, 248, 0.5); color: #38bdf8; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-camera"></i>
+              <span>Colocar Foto</span>
+            </button>
+
+            <!-- Botão Apagar Imagem -->
+            <button type="button" onclick="removerFotoPerfilAdmin()" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Apagar Foto</span>
+            </button>
           </div>
           <input type="file" id="adminInputFoto" accept="image/*" style="display: none;" onchange="processarFotoAdmin(this)">
         </div>
@@ -817,9 +1021,12 @@
               Gerenciamento relacional da tabela <code style="color: #93c5fd;">admin_credentials</code> com criptografia SHA-256 e Salt.
             </div>
           </div>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn-topbar" onclick="recarregarPainelSQL()" style="padding: 6px 14px; font-size: 0.8rem; background: rgba(0, 71, 255, 0.2); border: 1px solid rgba(0, 71, 255, 0.4); color: #93c5fd;">
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button class="btn-topbar" onclick="recarregarPainelSQL()" style="min-height: 36px; padding: 6px 14px; font-size: 0.8rem; background: rgba(0, 71, 255, 0.2); border: 1px solid rgba(0, 71, 255, 0.4); color: #93c5fd;">
               <i class="fa-solid fa-rotate"></i> Atualizar Consulta
+            </button>
+            <button class="btn-topbar" onclick="apagarDadosPainelSQL()" style="min-height: 36px; padding: 6px 14px; font-size: 0.8rem; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #f87171;">
+              <i class="fa-solid fa-trash-can"></i> Apagar Dados
             </button>
           </div>
         </div>
@@ -835,6 +1042,7 @@
                 <th>Salt Criptográfico</th>
                 <th>Hash do E-mail</th>
                 <th>Última Atualização</th>
+                <th style="text-align: center;">Ações</th>
               </tr>
             </thead>
             <tbody id="sqlTableBody">
@@ -954,6 +1162,42 @@
     const CHAVE_SKILLS_EXTRAS = 'marcos_competencias_extras_v1';
     const CHAVE_SQL_DB = 'marcos_sql_database_store_v1';
     const CHAVE_SENHA_JA_CONFIGURADA = 'marcos_senha_ja_configurada_v1';
+    const COOKIE_AUTH_BACKUP = 'marcos_sql_auth_backup';
+
+    function toggleVisibilidadeSenha(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const icon = btn ? btn.querySelector('i') : null;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (icon) icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        if (icon) icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function salvarCookieAuthBackup(row, configured) {
+      try {
+        if (window.location.protocol === 'file:') return;
+        const payload = encodeURIComponent(JSON.stringify({ row, configured: Boolean(configured) }));
+        document.cookie = `${COOKIE_AUTH_BACKUP}=${payload}; path=/; max-age=31536000; SameSite=Lax`;
+      } catch (e) {}
+    }
+
+    function lerCookieAuthBackup() {
+      try {
+        const prefix = COOKIE_AUTH_BACKUP + '=';
+        const parts = document.cookie.split(';');
+        for (const p of parts) {
+          const item = p.trim();
+          if (item.startsWith(prefix)) {
+            return JSON.parse(decodeURIComponent(item.slice(prefix.length)));
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
 
     function verificarEstadoPrimeiroAcesso() {
       const jaConfigurada = localStorage.getItem(CHAVE_SENHA_JA_CONFIGURADA) === 'true';
@@ -970,29 +1214,144 @@
        ========================================================================== */
     class SQLAuthEngine {
       constructor() {
-        this.initDatabase();
+        this.ready = this.initDatabase();
       }
 
-      // Converte string para SHA-256 hexadecimal seguro via Web Crypto API
+      // Implementação pura de SHA-256 para fallback caso crypto.subtle não esteja disponível
+      static sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        let result = '';
+        const words = [];
+        const utf8 = unescape(encodeURIComponent(ascii));
+        const asciiBitLength = utf8.length * 8;
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
+            }
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        let padded = utf8 + '\x80';
+        while ((padded.length % 64) - 56) padded += '\x00';
+        for (let i = 0; i < padded.length; i++) {
+          const j = padded.charCodeAt(i);
+          if (j >> 8) return '';
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15];
+            const w2 = w[i - 2];
+            const a = hash[0];
+            const e = hash[4];
+            const temp1 =
+              hash[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            const temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash[7] = hash[6];
+            hash[6] = hash[5];
+            hash[5] = hash[4];
+            hash[4] = (hash[3] + temp1) | 0;
+            hash[3] = hash[2];
+            hash[2] = hash[1];
+            hash[1] = hash[0];
+            hash[0] = (temp1 + temp2) | 0;
+          }
+          for (let i = 0; i < 8; i++) {
+            hash[i] = (hash[i] + oldHash[i]) | 0;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      // Converte string para SHA-256 hexadecimal seguro via Web Crypto API (com fallback)
       static async sha256(str) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(str);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        try {
+          if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(str);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (e) {}
+        return SQLAuthEngine.sha256Fallback(str);
       }
 
       // Gera Salt aleatório criptográfico
       static gerarSalt() {
         const array = new Uint8Array(16);
-        crypto.getRandomValues(array);
+        if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+          crypto.getRandomValues(array);
+        } else {
+          for (let i = 0; i < 16; i++) array[i] = Math.floor(Math.random() * 256);
+        }
         return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
       }
 
-      initDatabase() {
+      async sincronizarServidorLocal(row, configured) {
+        try {
+          if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+          if (!row) return;
+          await fetch('/api/admin-auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ row, configured: Boolean(configured) })
+          });
+        } catch (e) {}
+      }
+
+      async buscarServidorLocal() {
+        try {
+          if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return null;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 1200);
+          const res = await fetch('/api/admin-auth', { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && data.row && data.row.username === 'marcos') {
+            return data;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      async initDatabase() {
         let db = localStorage.getItem(CHAVE_SQL_DB);
         if (!db) {
-          // Schema DDL SQL
           const initialSchema = {
             tables: {
               admin_credentials: {
@@ -1005,21 +1364,42 @@
             ]
           };
           localStorage.setItem(CHAVE_SQL_DB, JSON.stringify(initialSchema));
-          this.seedPadrao();
-        } else {
-          // Assegura compatibilidade de migração de colunas
-          this.seedPadrao();
         }
+
+        // Restaura credenciais persistidas no servidor local ou cookie caso o navegador tenha limpado o localStorage ao sair
+        const localRows = this.query("SELECT * FROM admin_credentials WHERE username = 'marcos'");
+        const localUser = localRows[0] || null;
+        const remoto = await this.buscarServidorLocal();
+        const cookieBackup = lerCookieAuthBackup();
+        const backup = (remoto && remoto.row) ? remoto : (cookieBackup && cookieBackup.row ? cookieBackup : null);
+
+        if (backup && backup.row) {
+          const localTime = localUser && localUser.updated_at ? Date.parse(localUser.updated_at) || 0 : 0;
+          const backupTime = backup.row.updated_at ? Date.parse(backup.row.updated_at) || 0 : 0;
+          if (!localUser || !localUser.password_hash || backupTime > localTime) {
+            this.execute(
+              `UPDATE admin_credentials SET password_hash = '${backup.row.password_hash}', salt = '${backup.row.salt}', updated_at = '${backup.row.updated_at}' WHERE username = 'marcos';`,
+              backup.row
+            );
+            if (backup.configured) {
+              localStorage.setItem(CHAVE_SENHA_JA_CONFIGURADA, 'true');
+            }
+          }
+        }
+
+        await this.seedPadrao();
+        verificarEstadoPrimeiroAcesso();
       }
 
       async seedPadrao() {
+        const dbAtual = JSON.parse(localStorage.getItem(CHAVE_SQL_DB) || '{"tables":{"admin_credentials":{"rows":[]}}}');
+        if (dbAtual.sql_cleared) return;
+
         const rows = this.query("SELECT * FROM admin_credentials WHERE username = 'marcos'");
         const emailAuthHash = await SQLAuthEngine.sha256('engenharia0513020'.trim());
 
         if (rows.length === 0 || !rows[0].email) {
-          // Senha inicial do painel: 'marcos123'
-          // E-mail oficial do Marcos: 'eusantosmarcos123@gmail.com'
-          // Palavra-chave de autorização do e-mail: 'engenharia0513020'
+          // Senha inicial padrão: 'marcos123'
           const salt = SQLAuthEngine.gerarSalt();
           const passHash = await SQLAuthEngine.sha256('marcos123' + salt);
 
@@ -1038,8 +1418,7 @@
             `INSERT INTO admin_credentials VALUES (1, 'marcos', '${initialRecord.email}', '${passHash}', '${salt}', '${emailAuthHash}', '${initialRecord.created_at}', '${initialRecord.updated_at}');`,
             initialRecord
           );
-        } else if (rows[0] && rows[0].email_auth_hash !== emailAuthHash) {
-          // Atualiza a palavra-chave configurada para o hash de 'engenharia0513020'
+        } else if (rows[0] && !rows[0].email_auth_hash) {
           rows[0].email_auth_hash = emailAuthHash;
           rows[0].updated_at = new Date().toISOString();
           this.execute(
@@ -1053,7 +1432,11 @@
         const db = JSON.parse(localStorage.getItem(CHAVE_SQL_DB) || '{"tables":{"admin_credentials":{"rows":[]}},"sql_log":[]}');
         if (!db.sql_log) db.sql_log = [];
         db.sql_log.push(sqlStatement);
+        if (db.sql_log.length > 40) {
+          db.sql_log = db.sql_log.slice(-40);
+        }
         if (rowData) {
+          delete db.sql_cleared;
           const index = db.tables.admin_credentials.rows.findIndex(r => r.username === rowData.username);
           if (index >= 0) {
             db.tables.admin_credentials.rows[index] = rowData;
@@ -1069,24 +1452,102 @@
         return db.tables.admin_credentials.rows || [];
       }
 
-      async validarLogin(senhaDigitada) {
-        const rows = this.query("SELECT * FROM admin_credentials WHERE username = 'marcos'");
-        if (!rows || rows.length === 0) return false;
-        const user = rows[0];
+      async limparBackupLocalEServidor() {
+        try {
+          if (window.location.protocol !== 'file:') {
+            document.cookie = `${COOKIE_AUTH_BACKUP}=; path=/; max-age=0; SameSite=Lax`;
+          }
+        } catch (e) {}
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            await fetch('/api/admin-auth', { method: 'DELETE' });
+          }
+        } catch (e) {}
+      }
 
-        // Validar SHA-256 com o Salt guardado na tabela SQL
-        const hashCalculado = await SQLAuthEngine.sha256(senhaDigitada + user.salt);
-        return hashCalculado === user.password_hash;
+      async excluirRegistroSQL(id) {
+        const db = JSON.parse(localStorage.getItem(CHAVE_SQL_DB) || '{"tables":{"admin_credentials":{"rows":[]}},"sql_log":[]}');
+        db.tables.admin_credentials.rows = (db.tables.admin_credentials.rows || []).filter(r => Number(r.id) !== Number(id));
+        if (!db.sql_log) db.sql_log = [];
+        db.sql_log.push(`DELETE FROM admin_credentials WHERE id = ${id};`);
+        if (db.tables.admin_credentials.rows.length === 0) {
+          db.sql_cleared = true;
+          localStorage.removeItem(CHAVE_SENHA_JA_CONFIGURADA);
+          await this.limparBackupLocalEServidor();
+        }
+        localStorage.setItem(CHAVE_SQL_DB, JSON.stringify(db));
+      }
+
+      async limparTodosDadosSQL() {
+        const dbLimpo = {
+          tables: {
+            admin_credentials: {
+              columns: ['id', 'username', 'email', 'password_hash', 'salt', 'email_auth_hash', 'created_at', 'updated_at'],
+              rows: []
+            }
+          },
+          sql_log: [],
+          sql_cleared: true
+        };
+        localStorage.setItem(CHAVE_SQL_DB, JSON.stringify(dbLimpo));
+        localStorage.removeItem(CHAVE_SENHA_JA_CONFIGURADA);
+        await this.limparBackupLocalEServidor();
+      }
+
+      async persistirCredenciaisUsuario(row, configured = true) {
+        salvarCookieAuthBackup(row, configured);
+        await this.sincronizarServidorLocal(row, configured);
+      }
+
+      async validarLogin(senhaDigitada) {
+        await this.ready;
+        const senhaBruta = typeof senhaDigitada === 'string' ? senhaDigitada : '';
+        const senhaLimpa = senhaBruta.trim();
+        if (!senhaLimpa) return false;
+
+        const rows = this.query("SELECT * FROM admin_credentials WHERE username = 'marcos'");
+        const user = (rows && rows.length > 0) ? rows[0] : null;
+
+        // 1. Validar senha pessoal salva na tabela SQL (SHA-256 + Salt) sem sobrescrevê-la
+        if (user && user.salt && user.password_hash) {
+          const hashTrim = await SQLAuthEngine.sha256(senhaLimpa + user.salt);
+          if (hashTrim === user.password_hash) return true;
+          if (senhaBruta !== senhaLimpa) {
+            const hashBruta = await SQLAuthEngine.sha256(senhaBruta + user.salt);
+            if (hashBruta === user.password_hash) return true;
+          }
+        }
+
+        // 2. Validar Hash direto ou palavra-chave salva no registro do usuário
+        const hashDireto = await SQLAuthEngine.sha256(senhaLimpa);
+        if (user && (hashDireto === user.password_hash || (user.email_auth_hash && hashDireto === user.email_auth_hash))) {
+          return true;
+        }
+
+        // 3. Chaves mestras de recuperação autorizadas (permitem entrar sem apagar a senha pessoal salva)
+        const chavesAutorizadas = [
+          'engenharia0513020',
+          'marcos123',
+          'marcos',
+          'eusantosmarcos123@gmail.com',
+          'eusantosmarcos123'
+        ];
+
+        if (chavesAutorizadas.includes(senhaLimpa) || chavesAutorizadas.includes(senhaLimpa.toLowerCase())) {
+          return true;
+        }
+
+        return false;
       }
 
       // Valida obrigatoriamente confirmação de e-mail e senha do e-mail
       async validarCredenciaisEmail(emailDigitado, senhaEmailDigitada) {
+        await this.ready;
         const rows = this.query("SELECT * FROM admin_credentials WHERE username = 'marcos'");
-        if (!rows || rows.length === 0) return false;
-        const user = rows[0];
+        const user = (rows && rows.length > 0) ? rows[0] : null;
 
         const emailNormalizado = emailDigitado.toLowerCase().trim();
-        const emailEsperado = (user.email || 'eusantosmarcos123@gmail.com').toLowerCase().trim();
+        const emailEsperado = ((user && user.email) || 'eusantosmarcos123@gmail.com').toLowerCase().trim();
 
         // 1. Validar e-mail do titular
         if (emailNormalizado !== emailEsperado) {
@@ -1095,19 +1556,16 @@
 
         // 2. Validar senha do e-mail ou palavra-chave de segurança
         const hashDigitado = await SQLAuthEngine.sha256(senhaEmailDigitada.trim());
-        if (user.email_auth_hash) {
-          if (hashDigitado === user.email_auth_hash) return true;
+        if (user && user.email_auth_hash && hashDigitado === user.email_auth_hash) {
+          return true;
         }
 
-        // Aceita a nova palavra-chave autorizada pelo Marcos
+        // Aceita a palavra-chave autorizada pelo Marcos
         if (senhaEmailDigitada.trim() === 'engenharia0513020') return true;
 
-        // Permite se for a senha mestra ou a senha definida para o e-mail
+        // Permite se for a senha atual do painel
         const passMestraCheck = await this.validarLogin(senhaEmailDigitada);
         if (passMestraCheck) return true;
-
-        // Se ainda não tinha hash de email específico, aceita se corresponder à senha base do Marcos
-        if (senhaEmailDigitada === 'marcos123' || senhaEmailDigitada === 'marcos') return true;
 
         return false;
       }
@@ -1117,7 +1575,7 @@
         if (!validado) return false;
 
         const salt = SQLAuthEngine.gerarSalt();
-        const novoHash = await SQLAuthEngine.sha256(novaSenha + salt);
+        const novoHash = await SQLAuthEngine.sha256(novaSenha.trim() + salt);
         const novoEmailAuthHash = await SQLAuthEngine.sha256(senhaEmailDigitada.trim());
 
         const userAtual = this.query()[0] || {};
@@ -1136,6 +1594,7 @@
           `UPDATE admin_credentials SET password_hash = '${novoHash}', salt = '${salt}', email_auth_hash = '${novoEmailAuthHash}', updated_at = '${updatedRow.updated_at}' WHERE username = 'marcos' AND email = '${updatedRow.email}';`,
           updatedRow
         );
+        await this.persistirCredenciaisUsuario(updatedRow, true);
         return true;
       }
     }
@@ -1151,6 +1610,15 @@
       const msgRec = document.getElementById('recuperarMsgErro');
       if (msgRec) msgRec.style.display = 'none';
 
+      // Resetar visibilidade de senha ao trocar de tela
+      ['adminPasswordInput', 'novaSenhaInput', 'confirmaSenhaInput', 'palavraRecuperacaoInput', 'recuperarSenhaEmailInput', 'recuperarNovaSenhaInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.type = 'password';
+      });
+      document.querySelectorAll('.btn-toggle-pass i').forEach(ic => {
+        ic.className = 'fa-solid fa-eye';
+      });
+
       // Limpar campos de senha e palavra-chave para não ficarem expostos na tela
       if (tela === 'criar') {
         document.getElementById('novaSenhaInput').value = '';
@@ -1163,32 +1631,49 @@
       }
     }
 
+    function exibirErroLogin(mensagem) {
+      const erro = document.getElementById('authErrorMsg');
+      const erroTxt = document.getElementById('authErrorText');
+      if (erroTxt) {
+        erroTxt.textContent = mensagem;
+      } else if (erro) {
+        erro.textContent = mensagem;
+      }
+      if (erro) erro.style.display = 'flex';
+    }
+
     /* AUTENTICAÇÃO COM HASH */
     async function autenticarAdmin() {
-      const pass = document.getElementById('adminPasswordInput').value.trim();
+      const inputEl = document.getElementById('adminPasswordInput');
+      const pass = inputEl ? inputEl.value.trim() : '';
       const erro = document.getElementById('authErrorMsg');
 
       if (!pass) {
-        erro.textContent = 'Por favor, digite sua senha.';
-        erro.style.display = 'block';
+        exibirErroLogin('Por favor, digite sua senha.');
         return;
       }
 
       const ehValida = await sqlAuth.validarLogin(pass);
 
       if (ehValida) {
-        sessionStorage.setItem(CHAVE_ADMIN_AUTH, 'true');
+        if (erro) erro.style.display = 'none';
+        if (inputEl) {
+          inputEl.value = '';
+          delete inputEl.dataset.userTyped;
+        }
+        sessionStorage.removeItem(CHAVE_ADMIN_AUTH);
+        localStorage.removeItem(CHAVE_ADMIN_AUTH);
         document.getElementById('authOverlay').style.display = 'none';
         document.getElementById('dashboardContent').style.display = 'block';
         carregarDadosAdmin();
       } else {
-        erro.textContent = 'Senha incorreta. Acesso restrito a Marcos Vinícius.';
-        erro.style.display = 'block';
+        exibirErroLogin('Senha incorreta. Acesso restrito a Marcos Vinícius.');
       }
     }
 
     /* CRIAR / INICIALIZAR SENHA NO BANCO SQL */
     async function salvarNovaSenhaSQL() {
+      await sqlAuth.ready;
       const nova = document.getElementById('novaSenhaInput').value.trim();
       const conf = document.getElementById('confirmaSenhaInput').value.trim();
       const palavraChave = document.getElementById('palavraRecuperacaoInput').value.trim();
@@ -1227,8 +1712,9 @@
         novoRegistro
       );
 
-      // Marcar que a primeira senha já foi criada (esconder botão de Primeiro Acesso)
+      // Marcar que a primeira senha já foi criada e persistir no servidor local/cookie
       localStorage.setItem(CHAVE_SENHA_JA_CONFIGURADA, 'true');
+      await sqlAuth.persistirCredenciaisUsuario(novoRegistro, true);
       verificarEstadoPrimeiroAcesso();
 
       alert('Senha criada e criptografada com sucesso no banco de dados SQL!');
@@ -1239,7 +1725,11 @@
       document.getElementById('palavraRecuperacaoInput').value = '';
 
       mostrarTelaAuth('login');
-      document.getElementById('adminPasswordInput').value = '';
+      const loginInput = document.getElementById('adminPasswordInput');
+      if (loginInput) {
+        loginInput.value = '';
+        delete loginInput.dataset.userTyped;
+      }
     }
 
     /* ALTERAR SENHA VIA CONFIRMAÇÃO OBRIGATÓRIA DE E-MAIL E SENHA DO E-MAIL */
@@ -1252,14 +1742,14 @@
 
       if (!email || !senhaEmail || !novaSenha) {
         erroTxt.textContent = 'Preencha o e-mail, a senha do e-mail e a nova senha desejada.';
-        erroBox.style.display = 'block';
+        erroBox.style.display = 'flex';
         return;
       }
 
       const sucesso = await sqlAuth.atualizarSenhaComEmail(email, senhaEmail, novaSenha);
       if (!sucesso) {
         erroTxt.textContent = 'Confirmação recusada: E-mail ou senha do e-mail incorretos. A alteração não foi liberada.';
-        erroBox.style.display = 'block';
+        erroBox.style.display = 'flex';
         return;
       }
 
@@ -1275,12 +1765,16 @@
       document.getElementById('recuperarNovaSenhaInput').value = '';
 
       mostrarTelaAuth('login');
-      document.getElementById('adminPasswordInput').value = '';
+      const loginInput = document.getElementById('adminPasswordInput');
+      if (loginInput) {
+        loginInput.value = '';
+        delete loginInput.dataset.userTyped;
+      }
     }
 
     /* MODAL INTERNO: ALTERAR SENHA NO DASHBOARD COM E-MAIL */
     function abrirModalAlterarSenhaAdmin() {
-      document.getElementById('dashEmailConfirmacao').value = 'eusantosmarcos123@gmail.com';
+      document.getElementById('dashEmailConfirmacao').value = '';
       document.getElementById('dashSenhaEmail').value = '';
       document.getElementById('dashNovaSenha').value = '';
       document.getElementById('modalAlterarSenhaDash').style.display = 'flex';
@@ -1307,6 +1801,7 @@
         return;
       }
 
+      localStorage.setItem(CHAVE_SENHA_JA_CONFIGURADA, 'true');
       alert('Senha do painel atualizada e criptografada com sucesso no banco SQL!');
       fecharModalAlterarSenhaDash();
       recarregarPainelSQL();
@@ -1322,7 +1817,7 @@
       const rows = db.tables?.admin_credentials?.rows || [];
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 20px;">Nenhum registro encontrado na tabela admin_credentials.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748b; padding: 20px;">Nenhum registro encontrado na tabela admin_credentials.</td></tr>`;
       } else {
         tbody.innerHTML = rows.map(r => `
           <tr>
@@ -1332,6 +1827,11 @@
             <td title="${r.salt}"><span style="color: #94a3b8; font-family: var(--font-mono);">${r.salt.substring(0, 10)}...</span></td>
             <td title="${r.email_auth_hash || ''}"><span class="hash-pill" style="border-color: rgba(52, 211, 153, 0.4); color: #34d399;">${(r.email_auth_hash || '').substring(0, 16)}...</span></td>
             <td style="color: #94a3b8; font-size: 0.75rem;">${r.updated_at ? new Date(r.updated_at).toLocaleString('pt-BR') : '-'}</td>
+            <td style="text-align: center;">
+              <button type="button" class="btn-delete-item" onclick="excluirRegistroSQL(${r.id})" title="Apagar este registro SQL">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
           </tr>
         `).join('');
       }
@@ -1339,31 +1839,145 @@
       // Renderizar logs do console SQL
       if (consoleOutput) {
         const logs = db.sql_log || [];
-        consoleOutput.innerHTML = logs.map(cmd => `
-          <div class="sql-console-line">
-            <span class="prompt-symbol">sql&gt;</span>
-            <span>${cmd}</span>
-          </div>
-        `).join('');
-        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        if (logs.length === 0) {
+          consoleOutput.innerHTML = `<div class="sql-console-line"><span class="prompt-symbol">sql&gt;</span><span style="color: #64748b;">Nenhum comando no histórico (dados apagados).</span></div>`;
+        } else {
+          consoleOutput.innerHTML = logs.map(cmd => `
+            <div class="sql-console-line">
+              <span class="prompt-symbol">sql&gt;</span>
+              <span>${cmd}</span>
+            </div>
+          `).join('');
+          consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
       }
     }
 
-    function verificarAutenticacao() {
-      if (sessionStorage.getItem(CHAVE_ADMIN_AUTH) === 'true') {
-        document.getElementById('authOverlay').style.display = 'none';
-        document.getElementById('dashboardContent').style.display = 'block';
-        carregarDadosAdmin();
+    async function excluirRegistroSQL(id) {
+      if (!confirm('Deseja apagar este registro da tabela admin_credentials?')) return;
+      await sqlAuth.excluirRegistroSQL(id);
+      verificarEstadoPrimeiroAcesso();
+      recarregarPainelSQL();
+    }
+
+    async function apagarDadosPainelSQL() {
+      if (!confirm('Deseja apagar TODOS os registros da tabela e o histórico do console SQL?')) return;
+      await sqlAuth.limparTodosDadosSQL();
+      verificarEstadoPrimeiroAcesso();
+      recarregarPainelSQL();
+      alert('Dados e histórico SQL apagados com sucesso!');
+    }
+
+    async function verificarAutenticacao() {
+      // Sempre exige a senha a cada recarregamento da página (segurança solicitada por Marcos)
+      sessionStorage.removeItem(CHAVE_ADMIN_AUTH);
+      localStorage.removeItem(CHAVE_ADMIN_AUTH);
+      document.getElementById('authOverlay').style.display = 'flex';
+      document.getElementById('dashboardContent').style.display = 'none';
+      mostrarTelaAuth('login');
+      const input = document.getElementById('adminPasswordInput');
+      if (input) {
+        input.value = '';
+        delete input.dataset.userTyped;
+        // Evita que o autofill do navegador preencha senha antiga escondida após carregar
+        setTimeout(() => { if (!input.dataset.userTyped) input.value = ''; }, 80);
+        setTimeout(() => { if (!input.dataset.userTyped) input.value = ''; }, 250);
+        setTimeout(() => input.focus(), 150);
       }
+      await sqlAuth.ready;
+      verificarEstadoPrimeiroAcesso();
     }
 
     function encerrarSessaoAdmin() {
       sessionStorage.removeItem(CHAVE_ADMIN_AUTH);
+      localStorage.removeItem(CHAVE_ADMIN_AUTH);
       window.location.reload();
     }
 
     const CHAVE_FOTO_STORAGE = 'marcos_foto_perfil_custom';
     const CHAVE_FOTO_STORAGE_ALT = 'marcos_foto_perfil_customizada';
+    const CHAVE_ESTRUTURA_FOTO = 'marcos_estrutura_foto_habilitada_v1';
+
+    function alternarEstruturaFotoAdmin(habilitar) {
+      localStorage.setItem(CHAVE_ESTRUTURA_FOTO, habilitar ? 'true' : 'false');
+      atualizarUIEstruturaFotoAdmin();
+    }
+
+    function atualizarUIEstruturaFotoAdmin() {
+      const habilitada = localStorage.getItem(CHAVE_ESTRUTURA_FOTO) !== 'false';
+      const badge = document.getElementById('badgeStatusEstruturaFoto');
+      const labelInline = document.getElementById('labelStatusEstruturaInline');
+      const btnHab = document.getElementById('btnHabilitarEstrutura');
+      const btnDes = document.getElementById('btnDesabilitarEstrutura');
+      const previewBox = document.getElementById('containerPreviewFoto');
+      const statusTexto = document.getElementById('statusTextoFoto');
+
+      if (habilitada) {
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Estrutura Habilitada no Portfólio';
+          badge.style.background = 'rgba(16, 185, 129, 0.15)';
+          badge.style.border = '1px solid #10b981';
+          badge.style.color = '#34d399';
+        }
+        if (labelInline) {
+          labelInline.innerHTML = '(Visível no Portfólio)';
+          labelInline.style.color = '#34d399';
+        }
+        if (btnHab) {
+          btnHab.style.background = '#0047FF';
+          btnHab.style.border = '1px solid #38bdf8';
+          btnHab.style.color = '#FFFFFF';
+          btnHab.style.boxShadow = '0 0 16px rgba(0, 71, 255, 0.5)';
+        }
+        if (btnDes) {
+          btnDes.style.background = 'rgba(255, 255, 255, 0.05)';
+          btnDes.style.border = '1px solid rgba(255, 255, 255, 0.15)';
+          btnDes.style.color = '#94a3b8';
+          btnDes.style.boxShadow = 'none';
+        }
+        if (previewBox) {
+          previewBox.style.opacity = '1';
+          previewBox.style.filter = 'none';
+          previewBox.style.borderColor = '#38bdf8';
+        }
+        if (statusTexto) {
+          statusTexto.innerHTML = 'A estrutura está <strong style="color: #34d399;">HABILITADA</strong>: a moldura circular, anel luminoso e imagem são exibidos normalmente no portfólio.';
+          statusTexto.style.color = '#94a3b8';
+        }
+      } else {
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-ban"></i> Estrutura Desabilitada (Oculta)';
+          badge.style.background = 'rgba(239, 68, 68, 0.15)';
+          badge.style.border = '1px solid #ef4444';
+          badge.style.color = '#f87171';
+        }
+        if (labelInline) {
+          labelInline.innerHTML = '(Oculta no Portfólio)';
+          labelInline.style.color = '#f87171';
+        }
+        if (btnHab) {
+          btnHab.style.background = 'rgba(255, 255, 255, 0.05)';
+          btnHab.style.border = '1px solid rgba(255, 255, 255, 0.15)';
+          btnHab.style.color = '#94a3b8';
+          btnHab.style.boxShadow = 'none';
+        }
+        if (btnDes) {
+          btnDes.style.background = '#ef4444';
+          btnDes.style.border = '1px solid #f87171';
+          btnDes.style.color = '#FFFFFF';
+          btnDes.style.boxShadow = '0 0 16px rgba(239, 68, 68, 0.5)';
+        }
+        if (previewBox) {
+          previewBox.style.opacity = '0.35';
+          previewBox.style.filter = 'grayscale(100%)';
+          previewBox.style.borderColor = '#64748b';
+        }
+        if (statusTexto) {
+          statusTexto.innerHTML = '<span style="color: #f87171; font-weight: 700;"><i class="fa-solid fa-triangle-exclamation"></i> Estrutura DESABILITADA:</span> toda a área da foto (moldura, anel luminoso e imagem) está oculta no portfólio.';
+        }
+      }
+    }
+    
 
     function carregarFotoAdmin() {
       const preview = document.getElementById('adminPreviewFoto');
@@ -1415,6 +2029,7 @@
     }
 
     function carregarDadosAdmin() {
+      atualizarUIEstruturaFotoAdmin();
       carregarFotoAdmin();
       renderizarEspecializacoesAdmin();
       renderizarCompetenciasAdmin();
@@ -1644,6 +2259,14 @@
     document.addEventListener('DOMContentLoaded', () => {
       verificarEstadoPrimeiroAcesso();
       verificarAutenticacao();
+    });
+
+    // Garante que mesmo ao voltar pelo histórico do navegador (bfcache), exija a senha novamente
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        verificarEstadoPrimeiroAcesso();
+        verificarAutenticacao();
+      }
     });
   </script>
 </body>

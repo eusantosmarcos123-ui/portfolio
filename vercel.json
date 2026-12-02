@@ -1,7 +1,10 @@
 {
+  "name": "portifolio-marcos",
   "version": 2,
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/portifolio-marcos", "destination": "/index.html" },
+    { "source": "/portfolio-marcos", "destination": "/index.html" }
   ]
 }
