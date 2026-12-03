@@ -1301,7 +1301,7 @@
             <span>Explorar Coleção de Projetos</span>
             <i class="fa-solid fa-arrow-down"></i>
           </a>
-          <a href="https://wa.me/5575998912286?text=Ol%C3%A1%20Marcos!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="btn-ghost-editorial" id="btnHeroWhatsapp" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+          <a href="https://api.whatsapp.com/send?phone=5575998912286&text=Ol%C3%A1%20Marcos!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA%20sobre%20uma%20oportunidade%2Fprojeto." target="_blank" rel="noopener noreferrer" class="btn-ghost-editorial" id="btnHeroWhatsapp" title="Conversar no WhatsApp: (75) 99891-2286" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
             <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.25rem;"></i>
             <span style="font-weight: 700;">Iniciar Conversa</span>
           </a>
@@ -1633,6 +1633,10 @@
         <a href="admin.html" class="btn-ghost-editorial" style="background: rgba(0, 71, 255, 0.15); border: 1px solid rgba(0, 71, 255, 0.5); color: #38bdf8;" title="Acessar Painel de Controle Exclusivo">
           <i class="fa-solid fa-shield-halved"></i>
           <span>Painel Admin</span>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=5575998912286&text=Ol%C3%A1%20Marcos!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA%20sobre%20uma%20oportunidade%2Fprojeto." target="_blank" rel="noopener noreferrer" class="btn-ghost-editorial" style="border-color: rgba(37, 211, 102, 0.45); color: #e2e8f0;" title="Conversar no WhatsApp: (75) 99891-2286">
+          <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.15rem;"></i>
+          <span>WhatsApp (75) 99891-2286</span>
         </a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=eusantosmarcos123@gmail.com&su=Contato%20via%20Portf%C3%B3lio%20-%20Marcos%20Vin%C3%ADcius" target="_blank" rel="noopener noreferrer" class="btn-primary-sculpture">
           <i class="fa-solid fa-paper-plane"></i>
@@ -2414,17 +2418,15 @@
 
 
   <script>
-    // Garantir abertura direta do WhatsApp com mensagem pronta
+    // URL direta universal (api.whatsapp.com/send) evita bloqueios de pop-up e redirecionamento wa.me em outros PCs
     document.addEventListener('DOMContentLoaded', () => {
       const btnWpp = document.getElementById('btnHeroWhatsapp');
       if (btnWpp) {
-        btnWpp.addEventListener('click', (e) => {
-          e.preventDefault();
-          const phone = '5575998912286';
-          const msg = encodeURIComponent('Olá Marcos! Vi o seu portfólio e gostaria de conversar com você sobre uma oportunidade/projeto.');
-          const url = 'https://wa.me/' + phone + '?text=' + msg;
-          window.open(url, '_blank', 'noopener,noreferrer');
-        });
+        const phone = '5575998912286';
+        const msg = encodeURIComponent('Olá Marcos! Vi o seu portfólio e gostaria de conversar com você sobre uma oportunidade/projeto.');
+        btnWpp.href = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + msg;
+        btnWpp.target = '_blank';
+        btnWpp.rel = 'noopener noreferrer';
       }
     });
   </script>
