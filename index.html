@@ -141,20 +141,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 24px;
       height: 80px;
     }
 
     .logo-brand {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: clamp(1.05rem, 1.35vw, 1.3rem);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #FFF;
       text-decoration: none;
       display: flex;
       align-items: center;
       gap: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .logo-dot {
@@ -163,24 +166,28 @@
       background: var(--cobalt-pure);
       border-radius: 50%;
       box-shadow: 0 0 12px var(--cobalt-pure);
+      flex-shrink: 0;
     }
 
     .nav-menu {
       display: flex;
-      gap: 36px;
+      gap: clamp(16px, 1.8vw, 32px);
       list-style: none;
       align-items: center;
+      flex-shrink: 1;
+      min-width: 0;
     }
 
     .nav-link {
-      font-size: 0.82rem;
-      letter-spacing: 0.15em;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
       position: relative;
       padding: 6px 0;
+      white-space: nowrap;
       transition: color 0.3s;
     }
 
@@ -202,25 +209,27 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-connect {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       font-weight: 700;
       color: #FFF;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 10px 22px;
+      padding: 9px 18px;
       border-radius: 9999px;
       text-decoration: none;
       transition: all 0.3s;
       display: flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .btn-connect:hover {
@@ -1240,20 +1249,13 @@
       display: none;
     }
 
-    @media (max-width: 990px) {
-      .hero-stage { padding: 56px 0 72px; }
-      .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 40px; }
-      .hero-heading { font-size: clamp(2.15rem, 6.2vw, 3.6rem); }
-      .hero-description { margin: 0 auto 32px; font-size: 1rem; }
-      .hero-cta-group { justify-content: center; }
-      .projects-editorial-grid { grid-template-columns: 1fr; gap: 24px; margin-bottom: 64px; }
-      .skills-grid { grid-template-columns: 1fr; gap: 20px; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 1150px) {
       .nav-menu { display: none; }
       .mobile-quick-nav {
         display: flex;
         align-items: center;
-        gap: 16px;
+        justify-content: center;
+        gap: 22px;
         overflow-x: auto;
         padding: 10px 0 12px;
         border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -1263,7 +1265,7 @@
       .mobile-quick-nav::-webkit-scrollbar { display: none; }
       .mobile-quick-nav a {
         flex-shrink: 0;
-        font-size: 0.74rem;
+        font-size: 0.76rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         font-weight: 600;
@@ -1272,6 +1274,18 @@
         padding: 4px 2px;
       }
       .mobile-quick-nav a:hover, .mobile-quick-nav a:active { color: #FFF; }
+    }
+
+    @media (max-width: 990px) {
+      .hero-stage { padding: 56px 0 72px; }
+      .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-heading { font-size: clamp(2.15rem, 6.2vw, 3.6rem); }
+      .hero-description { margin: 0 auto 32px; font-size: 1rem; }
+      .hero-cta-group { justify-content: center; }
+      .projects-editorial-grid { grid-template-columns: 1fr; gap: 24px; margin-bottom: 64px; }
+      .skills-grid { grid-template-columns: 1fr; gap: 20px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .mobile-quick-nav { justify-content: flex-start; gap: 16px; }
       .sculpture-viewport { height: auto; padding: 12px 0 48px; }
       .white-halo-ring { width: 280px; height: 280px; }
       .sculpture-figure { width: 280px; height: 280px; border-radius: 50%; }
