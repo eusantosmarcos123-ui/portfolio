@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:url" content="https://portifolio-marcos.vercel.app">
-    <link rel="canonical" href="https://portifolio-marcos.vercel.app">
-    <title>Marcos Vinícius | Software Engineer & Creative Developer</title>
+  <meta property="og:url" content="https://portifolio-marcos-dev.vercel.app">
+  <link rel="canonical" href="https://portifolio-marcos-dev.vercel.app">
+  <title>Marcos Vinícius | Software Engineer & Creative Developer</title>
+
+  <!-- PWA Manifest & Ícones Multiplataforma -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0047FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Marcos Dev">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   
   <!-- Fontes de Alta Fidelidade: Editorial Serif (Playfair + Cinzel) e Sans Moderna (Plus Jakarta Sans + Space Grotesk) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1268,7 +1279,11 @@
         <li><a href="#contato" class="nav-link">Contato</a></li>
       </ul>
 
-      <div class="nav-actions">
+      <div class="nav-actions" style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" id="btnInstallPwa" class="btn-connect" onclick="instalarPwaPortfolio()" style="display: none; background: rgba(0, 71, 255, 0.22); border-color: #38bdf8; color: #ffffff; cursor: pointer;" title="Instalar aplicativo no dispositivo">
+          <i class="fa-solid fa-download"></i>
+          <span>Instalar App</span>
+        </button>
         <a href="https://github.com/eusantosmarcos123-ui" target="_blank" class="btn-connect">
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
@@ -2429,6 +2444,47 @@
         btnWpp.rel = 'noopener noreferrer';
       }
     });
+
+    // Registro do Service Worker + Botão de Instalação PWA
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btnInstall = document.getElementById('btnInstallPwa');
+      if (btnInstall) {
+        btnInstall.style.display = 'inline-flex';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btnInstall = document.getElementById('btnInstallPwa');
+      if (btnInstall) {
+        btnInstall.style.display = 'none';
+      }
+    });
+
+    async function instalarPwaPortfolio() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      const btnInstall = document.getElementById('btnInstallPwa');
+      if (btnInstall) {
+        btnInstall.style.display = 'none';
+      }
+    }
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('Falha ao registrar Service Worker PWA:', err);
+        });
+      });
+    }
   </script>
 
 </body>
