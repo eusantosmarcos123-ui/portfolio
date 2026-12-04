@@ -1193,9 +1193,22 @@
     .contact-buttons-row {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 60px;
+    }
+
+    .contact-buttons-row a {
+      padding: 14px 22px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 920px) {
+      .contact-buttons-row {
+        flex-wrap: nowrap;
+      }
     }
 
     .footer-bottom-line {
@@ -1267,7 +1280,7 @@
   <!-- NAVEGAÇÃO SUPERIOR -->
   <header>
     <div class="container nav-inner">
-      <a href="#" class="logo-brand">
+      <a href="#" class="logo-brand" id="brandAdminTrigger" style="user-select: none; -webkit-user-select: none;">
         <span class="logo-dot"></span>
         MARCOS VINÍCIUS
       </a>
@@ -1645,10 +1658,6 @@
       </p>
 
       <div class="contact-buttons-row">
-        <a href="admin.html" class="btn-ghost-editorial" style="background: rgba(0, 71, 255, 0.15); border: 1px solid rgba(0, 71, 255, 0.5); color: #38bdf8;" title="Acessar Painel de Controle Exclusivo">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>Painel Admin</span>
-        </a>
         <a href="https://api.whatsapp.com/send?phone=5575998912286&text=Ol%C3%A1%20Marcos!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA%20sobre%20uma%20oportunidade%2Fprojeto." target="_blank" rel="noopener noreferrer" class="btn-ghost-editorial" style="border-color: rgba(37, 211, 102, 0.45); color: #e2e8f0;" title="Conversar no WhatsApp: (75) 99891-2286">
           <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.15rem;"></i>
           <span>WhatsApp (75) 99891-2286</span>
@@ -2442,6 +2451,32 @@
         btnWpp.href = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + msg;
         btnWpp.target = '_blank';
         btnWpp.rel = 'noopener noreferrer';
+      }
+    });
+
+    // Acesso secreto ao Painel Admin com dois cliques no nome MARCOS VINÍCIUS (desktop e mobile)
+    document.addEventListener('DOMContentLoaded', () => {
+      const brandTrigger = document.getElementById('brandAdminTrigger');
+      if (brandTrigger) {
+        let ultimoToque = 0;
+
+        brandTrigger.addEventListener('click', (e) => {
+          e.preventDefault();
+        });
+
+        brandTrigger.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          window.location.href = 'admin.html';
+        });
+
+        brandTrigger.addEventListener('touchend', (e) => {
+          const agora = Date.now();
+          if (agora - ultimoToque > 0 && agora - ultimoToque <= 400) {
+            e.preventDefault();
+            window.location.href = 'admin.html';
+          }
+          ultimoToque = agora;
+        });
       }
     });
 
